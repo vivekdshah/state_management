@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:state_management/bloc_learning/screens/bloc_app.dart';
 import 'getx_learning/controllers/auth_controller.dart';
-import 'getx_learning/screens/getx_app.dart';
+// import 'getx_learning/screens/getx_app.dart';
 import 'getx_learning/services/storage_service.dart';
 
 
@@ -14,8 +15,9 @@ Future<void> initServices() async {
   Get.put<AuthController>(AuthController(), permanent: true);
 }
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await initServices();
-  runApp(const GetxApp());
+  // WidgetsFlutterBinding.ensureInitialized();
+  // await initServices();
+  // runApp(const GetxApp());
+  runApp(const BlocApp());
 }
 

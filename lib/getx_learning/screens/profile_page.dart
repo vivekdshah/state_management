@@ -1,6 +1,7 @@
 // lib/screens/profile_screen.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../controllers/auth_controller.dart';
 import '../controllers/profile_controller.dart';
 
@@ -19,14 +20,8 @@ class ProfileScreen extends GetView<ProfileController> {
           children: [
             Obx(() => Text('Name: ${auth.userName.value}')),
             Obx(() => Text('Bio: ${controller.bio.value}')),
-            ElevatedButton(
-              onPressed: () => controller.updateBio('Senior Flutter dev'),
-              child: const Text('Update bio'),
-            ),
-            ElevatedButton(
-              onPressed: Get.back,
-              child: const Text('Go back'),
-            ),
+            ElevatedButton(onPressed: () => controller.updateBio('Senior Flutter dev'), child: const Text('Update bio')),
+            ElevatedButton(onPressed: Get.back, child: const Text('Go back')),
           ],
         ),
       ),

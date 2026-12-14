@@ -11,10 +11,7 @@ class CubitApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       // BLOC PROVIDER: creates the cubit, shares it with all children
-      home: BlocProvider(
-        create: (_) => TodoCubit()..loadTodos(),
-        child: const TodoScreen(),
-      ),
+      home: BlocProvider(create: (_) => TodoCubit()..loadTodos(), child: const TodoScreen()),
     );
   }
 }

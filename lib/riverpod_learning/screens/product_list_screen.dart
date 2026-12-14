@@ -1,5 +1,5 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:state_management/riverpod_learning/models/product.dart';
 import 'package:state_management/riverpod_learning/screens/cart_screen.dart';
 
@@ -22,19 +22,11 @@ class ProductListScreen extends ConsumerWidget {
       if (next > (previous ?? 0)) {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(
-            const SnackBar(
-              content: Text('Added to cart'),
-              duration: Duration(milliseconds: 800),
-            ),
-          );
+          ..showSnackBar(const SnackBar(content: Text('Added to cart'), duration: Duration(milliseconds: 800)));
       }
     });
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Products'),
-        actions: const [CartBadge()],
-      ),
+      appBar: AppBar(title: const Text('Products'), actions: const [CartBadge()]),
       body: ListView.builder(
         itemCount: products.length,
         itemBuilder: (context, index) {
@@ -67,10 +59,7 @@ class CartBadge extends ConsumerWidget {
         label: Text('$count'),
         child: IconButton(
           icon: const Icon(Icons.shopping_cart),
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const CartScreen()),
-          ),
+          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartScreen())),
         ),
       ),
     );

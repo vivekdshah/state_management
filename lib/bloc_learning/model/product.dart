@@ -12,18 +12,17 @@ class Product extends Equatable {
   List<Object?> get props => [id];
 }
 
-class CartItem extends Equatable{
-
+class CartItem extends Equatable {
   final Product product;
   final int quantity;
 
-  const CartItem({required this.product, required this.quantity,});
+  const CartItem({required this.product, required this.quantity});
 
-  CartItem copyWith({int? quantity}) =>
-      CartItem(product: product, quantity: quantity ?? this.quantity);
+  CartItem copyWith({int? quantity}) => CartItem(product: product, quantity: quantity ?? this.quantity);
 
   double get subtotal => product.price * quantity;
+
   @override
   // TODO: implement props
-  List<Object?> get props => [product,quantity];
+  List<Object?> get props => [product, quantity];
 }

@@ -10,10 +10,7 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: function,
-      child: Text(
-        title,
-        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-      ),
+      child: Text(title, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
     );
   }
 }

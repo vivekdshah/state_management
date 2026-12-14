@@ -12,12 +12,7 @@ class CartScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Your Cart'),
-        actions: [
-          IconButton(
-            onPressed: () => context.read<CartBloc>().add(ClearCart()),
-            icon: const Icon(Icons.delete_outline),
-          ),
-        ],
+        actions: [IconButton(onPressed: () => context.read<CartBloc>().add(ClearCart()), icon: const Icon(Icons.delete_outline))],
       ),
       body: BlocBuilder<CartBloc, CartState>(
         builder: (context, state) {
@@ -33,24 +28,18 @@ class CartScreen extends StatelessWidget {
                     final item = state.items[index];
                     return ListTile(
                       title: Text(item.product.name),
-                      subtitle: Text(
-                        '\$${item.product.price.toStringAsFixed(2)} x ${item.quantity}',
-                      ),
+                      subtitle: Text('\$${item.product.price.toStringAsFixed(2)} x ${item.quantity}'),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
                             icon: const Icon(Icons.remove_circle_outline),
-                            onPressed: () => context.read<CartBloc>().add(
-                              RemoveItem(item.product),
-                            ),
+                            onPressed: () => context.read<CartBloc>().add(RemoveItem(item.product)),
                           ),
                           Text('${item.quantity}'),
                           IconButton(
                             icon: const Icon(Icons.add_circle_outline),
-                            onPressed: () => context.read<CartBloc>().add(
-                              AddItem(item.product),
-                            ),
+                            onPressed: () => context.read<CartBloc>().add(AddItem(item.product)),
                           ),
                         ],
                       ),

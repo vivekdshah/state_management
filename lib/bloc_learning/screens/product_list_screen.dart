@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:state_management/bloc_learning/bloc/cart_bloc.dart';
@@ -41,10 +40,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => BlocProvider.value(
-                          value: context.read<CartBloc>(),
-                          child: const CartScreen(),
-                        ),
+                        builder: (_) => BlocProvider.value(value: context.read<CartBloc>(), child: const CartScreen()),
                       ),
                     ),
                   ),
@@ -55,17 +51,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
         ],
       ),
       body: BlocListener<CartBloc, CartState>(
-
         listenWhen: (prev, curr) => curr.totalCount > prev.totalCount,
         listener: (context, state) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(
-                content: Text('Added to cart'),
-                duration: Duration(milliseconds: 800),
-              ),
-            );
+            ..showSnackBar(const SnackBar(content: Text('Added to cart'), duration: Duration(milliseconds: 800)));
         },
         child: ListView.builder(
           itemCount: products.length,
@@ -74,10 +64,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
             return ListTile(
               title: Text(product.name),
               subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
-              trailing: ElevatedButton(
-                onPressed: () => context.read<CartBloc>().add(AddItem(product)),
-                child: const Text('Add'),
-              ),
+              trailing: ElevatedButton(onPressed: () => context.read<CartBloc>().add(AddItem(product)), child: const Text('Add')),
             );
           },
         ),

@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
-
-
   void increment() => counter.value++;
-
 
   // Reactive variables (the things workers watch)
   final query = ''.obs;
@@ -18,10 +15,7 @@ class HomeController extends GetxController {
   // Plain Flutter controller: must be disposed manually in onClose
   late TextEditingController searchTextController;
 
-  final List<String> _fakeDatabase = [
-    'Flutter', 'Firebase', 'Dart', 'GetX', 'Bloc', 'Riverpod',
-    'Node.js', 'Express', 'MongoDB', 'Redis',
-  ];
+  final List<String> _fakeDatabase = ['Flutter', 'Firebase', 'Dart', 'GetX', 'Bloc', 'Riverpod', 'Node.js', 'Express', 'MongoDB', 'Redis'];
 
   // ---------------------------------------------------------------
   // onInit: runs ONCE, right after the controller is created,
@@ -36,14 +30,10 @@ class HomeController extends GetxController {
 
     // DEBOUNCE: waits until the user STOPS typing for 600 ms,
     // then runs once. Perfect for search boxes.
-    debounce(
-      query,
-          (String value) {
-        print('debounce fired with: $value');
-        _search(value);
-      },
-      time: const Duration(milliseconds: 600),
-    );
+    debounce(query, (String value) {
+      print('debounce fired with: $value');
+      _search(value);
+    }, time: const Duration(milliseconds: 600));
 
     // EVER: runs EVERY time the variable changes, no waiting.
     ever(counter, (int value) {
@@ -58,13 +48,9 @@ class HomeController extends GetxController {
 
     // INTERVAL: runs at most once per time window, even if the
     // variable keeps changing. Good for spam-prone buttons.
-    interval(
-      tapCount,
-          (int value) {
-        print('interval fired, tapCount is $value');
-      },
-      time: const Duration(seconds: 2),
-    );
+    interval(tapCount, (int value) {
+      print('interval fired, tapCount is $value');
+    }, time: const Duration(seconds: 2));
   }
 
   // ---------------------------------------------------------------
@@ -96,13 +82,13 @@ class HomeController extends GetxController {
   Future<void> _search(String text) async {
     isLoading.value = true;
     await Future.delayed(const Duration(milliseconds: 400)); // fake API
-    results.value = _fakeDatabase
-        .where((item) => item.toLowerCase().contains(text.toLowerCase()))
-        .toList();
+    results.value = _fakeDatabase.where((item) => item.toLowerCase().contains(text.toLowerCase())).toList();
     isLoading.value = false;
   }
 
   void onSearchChanged(String text) => query.value = text;
+
   void incrementCounter() => counter.value++;
+
   void tap() => tapCount.value++;
 }

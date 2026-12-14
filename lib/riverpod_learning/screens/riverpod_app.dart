@@ -7,11 +7,6 @@ class RiverPodApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ProviderScope(
-      child: const MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: ProductListScreen(),
-      ),
-    );
+    return ProviderScope(child: const MaterialApp(debugShowCheckedModeBanner: false, home: ProductListScreen()));
   }
 }

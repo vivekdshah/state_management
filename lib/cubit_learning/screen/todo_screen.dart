@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../cubit/todo_cubit.dart';
 import '../cubit/todo_state.dart';
 
@@ -33,10 +34,7 @@ class _TodoScreenState extends State<TodoScreen> {
           if (state.status == TodoStatus.failure) {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(
-                content: Text(state.errorMessage ?? 'Something went wrong'),
-                backgroundColor: Colors.red,
-              ));
+              ..showSnackBar(SnackBar(content: Text(state.errorMessage ?? 'Something went wrong'), backgroundColor: Colors.red));
           }
         },
         child: Column(
@@ -61,10 +59,7 @@ class _TodoScreenState extends State<TodoScreen> {
           Expanded(
             child: TextField(
               controller: _controller,
-              decoration: const InputDecoration(
-                hintText: 'New to-do',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(hintText: 'New to-do', border: OutlineInputBorder()),
             ),
           ),
           const SizedBox(width: 8),
@@ -101,8 +96,7 @@ class _CountHeader extends StatelessWidget {
           width: double.infinity,
           color: Colors.blue.shade50,
           padding: const EdgeInsets.all(12),
-          child: Text('You have $count to-dos',
-              style: const TextStyle(fontSize: 18)),
+          child: Text('You have $count to-dos', style: const TextStyle(fontSize: 18)),
         );
       },
     );
@@ -131,10 +125,7 @@ class _TapSection extends StatelessWidget {
           Text('Taps: $taps'),
           // watch: rebuilds on EVERY state change. Broad, use sparingly.
           Text('Status: ${context.watch<TodoCubit>().state.status.name}'),
-          OutlinedButton(
-            onPressed: () => context.read<TodoCubit>().tap(),
-            child: const Text('Tap'),
-          ),
+          OutlinedButton(onPressed: () => context.read<TodoCubit>().tap(), child: const Text('Tap')),
         ],
       ),
     );
@@ -162,10 +153,7 @@ class _TodoList extends StatelessWidget {
           itemCount: state.todos.length,
           itemBuilder: (context, index) => ListTile(
             title: Text(state.todos[index]),
-            trailing: IconButton(
-              icon: const Icon(Icons.delete_outline),
-              onPressed: () => context.read<TodoCubit>().removeTodo(index),
-            ),
+            trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: () => context.read<TodoCubit>().removeTodo(index)),
           ),
         );
       },
@@ -184,15 +172,11 @@ class _StatusBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<TodoCubit, TodoState>(
-      listenWhen: (previous, current) =>
-      current.todoCount > previous.todoCount, // only when item ADDED
+      listenWhen: (previous, current) => current.todoCount > previous.todoCount, // only when item ADDED
       listener: (context, state) {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(const SnackBar(
-            content: Text('To-do added'),
-            duration: Duration(milliseconds: 800),
-          ));
+          ..showSnackBar(const SnackBar(content: Text('To-do added'), duration: Duration(milliseconds: 800)));
       },
       buildWhen: (previous, current) => previous.status != current.status,
       builder: (context, state) {

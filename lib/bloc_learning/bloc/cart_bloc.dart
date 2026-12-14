@@ -7,7 +7,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   CartBloc() : super(CartState()) {
     on<AddItem>(_onAddItem);
     on<RemoveItem>(_onRemoveItem);
-    on<ClearCart>((event, emit) => emit( CartState()));
+    on<ClearCart>((event, emit) => emit(CartState()));
   }
 
   void _onAddItem(AddItem event, Emitter<CartState> emit) {
@@ -33,5 +33,4 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     }
     emit(CartState(items: items));
   }
-
 }
